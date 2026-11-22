@@ -6,7 +6,7 @@ import 'package:calorietracker/shared/data/helper/async_state.dart';
 import 'package:calorietracker/feature/diary/ui/carousel/dotted_item.dart';
 import 'package:calorietracker/ui/app_strings.dart';
 import 'package:calorietracker/ui/widgets/app_carousel.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class DiaryOverviewCarousel extends StatelessWidget {

@@ -14,7 +14,7 @@ import 'package:calorietracker/shared/data/model/meal_entries_list.dart';
 import 'package:calorietracker/shared/data/service/logging_service.dart';
 import 'package:calorietracker/shared/extension/local_diary_entry_list_extension.dart';
 import 'package:collection/collection.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:injectable/injectable.dart';
 
 @lazySingleton

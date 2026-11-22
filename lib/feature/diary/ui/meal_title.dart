@@ -9,7 +9,7 @@ import 'package:calorietracker/shared/data/service/database/diary_logging_servic
 import 'package:calorietracker/shared/model/helpers/future_response.dart';
 import 'package:calorietracker/ui/app_strings.dart';
 import 'package:calorietracker/ui/widgets/copy_diary_modal.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class MealTitle extends StatelessWidget {

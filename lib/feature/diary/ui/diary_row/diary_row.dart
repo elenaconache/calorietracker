@@ -4,7 +4,7 @@ import 'package:calorietracker/feature/diary/ui/diary_row/diary_row_check_box.da
 import 'package:calorietracker/shared/data/model/diary_entry.dart';
 import 'package:calorietracker/shared/data/model/nutrition.dart';
 import 'package:calorietracker/ui/app_strings.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DiaryRow extends StatelessWidget {
   final DiaryEntry diaryEntry;

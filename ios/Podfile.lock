@@ -20,7 +20,7 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/objectbox_sync_flutter_libs/ios"
 
 SPEC CHECKSUMS:
-  Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
+  Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
   ObjectBox: e382976bf848a94a8e94d49d18d28521fd014263
   objectbox_sync_flutter_libs: 6b0abad330f8acd37f8eef30e1b2811a06dcdbfa
 

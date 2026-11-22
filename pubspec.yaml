@@ -52,6 +52,8 @@ dependencies:
   freezed_annotation: ^3.1.0
   flutter_bloc: ^9.1.0
   rxdart: ^0.28.0
+  material_ui: any
+  cupertino_ui: any
 
 dev_dependencies:
   flutter_test:

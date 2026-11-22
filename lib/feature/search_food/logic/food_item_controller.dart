@@ -5,7 +5,7 @@ import 'package:calorietracker/shared/data/model/food.dart';
 import 'package:calorietracker/shared/data/model/meal.dart';
 import 'package:calorietracker/shared/data/service/database/diary_logging_service.dart';
 import 'package:calorietracker/shared/data/service/logging_service.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable

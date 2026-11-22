@@ -3,7 +3,7 @@ import 'package:calorietracker/feature/diary/logic/diary_bloc.dart';
 import 'package:calorietracker/shared/data/helper/async_state.dart';
 import 'package:calorietracker/feature/diary/ui/nutrient_item.dart';
 import 'package:calorietracker/ui/app_strings.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DayNutritionSummary extends StatelessWidget {
   final DiaryState diary;

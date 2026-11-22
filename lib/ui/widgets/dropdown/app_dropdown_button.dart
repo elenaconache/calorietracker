@@ -1,7 +1,7 @@
 import 'package:calorietracker/shared/di/dependency_injection.dart';
 import 'package:calorietracker/ui/widgets/dropdown/app_dropdown_button_content.dart';
 import 'package:calorietracker/ui/widgets/dropdown/app_dropdown_menu.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'app_dropdown_button_controller.dart';
 

@@ -12,7 +12,7 @@ import 'package:calorietracker/shared/data/service/api/collection_api_service.da
 import 'package:calorietracker/shared/data/service/logging_service.dart';
 import 'package:calorietracker/shared/data/service/api/usda_api_service.dart';
 import 'package:calorietracker/shared/model/helpers/future_response.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:injectable/injectable.dart';
 
 @lazySingleton

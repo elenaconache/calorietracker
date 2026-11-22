@@ -1,5 +1,5 @@
 import 'package:calorietracker/ui/widgets/app_divider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class NutrientRow extends StatelessWidget {
   final String name;

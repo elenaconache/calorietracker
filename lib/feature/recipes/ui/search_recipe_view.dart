@@ -10,7 +10,7 @@ import 'package:calorietracker/ui/widgets/app_divider.dart';
 import 'package:calorietracker/ui/widgets/empty_view.dart';
 import 'package:calorietracker/ui/widgets/general_error_view.dart';
 import 'package:calorietracker/ui/widgets/text_field/search_text_field.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SearchRecipeView extends StatefulWidget {

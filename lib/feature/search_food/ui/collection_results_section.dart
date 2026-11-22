@@ -10,7 +10,7 @@ import 'package:calorietracker/shared/data/model/meal.dart';
 import 'package:calorietracker/shared/data/model/nutrition.dart';
 import 'package:calorietracker/ui/app_strings.dart';
 import 'package:calorietracker/ui/widgets/general_error_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CollectionResultsSection extends StatefulWidget {
   final Meal? meal;
@@ -18,12 +18,10 @@ class CollectionResultsSection extends StatefulWidget {
   const CollectionResultsSection({super.key, required this.meal});
 
   @override
-  State<CollectionResultsSection> createState() =>
-      _CollectionResultsSectionState();
+  State<CollectionResultsSection> createState() => _CollectionResultsSectionState();
 }
 
-class _CollectionResultsSectionState extends State<CollectionResultsSection>
-    with AutomaticKeepAliveClientMixin {
+class _CollectionResultsSectionState extends State<CollectionResultsSection> with AutomaticKeepAliveClientMixin {
   @override
   bool get wantKeepAlive => true;
 
@@ -37,9 +35,7 @@ class _CollectionResultsSectionState extends State<CollectionResultsSection>
         valueListenable: foodSearchService.localSearchResponse,
         builder: (_, localResponse, __) {
           final hasRemoteResults = localResponse is FutureInitialState;
-          final searchResponse = hasRemoteResults
-              ? collectionResponse
-              : localResponse;
+          final searchResponse = hasRemoteResults ? collectionResponse : localResponse;
           return switch (searchResponse) {
             FutureLoading _ => const Center(child: CircularProgressIndicator()),
             FutureSuccess<List<Food>> remoteResponse =>
@@ -69,10 +65,7 @@ class _CollectionResultsSectionState extends State<CollectionResultsSection>
                         final nutrition = item.key.nutrition;
                         final quantity = item.value?.servingQuantity ?? 100;
                         return FoodItem(
-                          nutritionPerServingQuantity: Nutrition.perServing(
-                            nutritionPer100Grams: nutrition,
-                            servingSizeGrams: quantity,
-                          ),
+                          nutritionPerServingQuantity: Nutrition.perServing(nutritionPer100Grams: nutrition, servingSizeGrams: quantity),
                           remoteFood: null,
                           localFood: item.key,
                           meal: widget.meal,

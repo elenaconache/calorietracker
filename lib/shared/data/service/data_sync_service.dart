@@ -20,6 +20,7 @@ import 'package:calorietracker/shared/data/model/meal_entries_list.dart';
 import 'package:calorietracker/shared/data/model/recipe.dart';
 import 'package:calorietracker/shared/data/model/user.dart';
 import 'package:calorietracker/shared/data/service/api/collection_api_service.dart';
+import 'package:calorietracker/shared/data/service/app_lifecycle_observer.dart';
 import 'package:calorietracker/shared/data/service/database/diary_entry_repository.dart';
 import 'package:calorietracker/shared/data/service/database/food_repository.dart';
 import 'package:calorietracker/shared/data/service/database/recipe_repository.dart';
@@ -28,6 +29,7 @@ import 'package:calorietracker/shared/data/service/logging_service.dart';
 import 'package:collection/collection.dart';
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
+import 'package:material_ui/material_ui.dart';
 
 @lazySingleton
 class DataSyncService {
@@ -508,5 +510,9 @@ class DataSyncService {
     if (discardedDiaryEntriesIds.isNotEmpty) {
       _diaryEntryService.deleteList(discardedDiaryEntriesIds);
     }
+  }
+
+  void initializeForegroundSync()  {
+    WidgetsBinding.instance.addObserver(AppLifecycleObserver(dataSyncService: this));
   }
 }

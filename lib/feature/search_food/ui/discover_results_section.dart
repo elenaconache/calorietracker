@@ -6,7 +6,7 @@ import 'package:calorietracker/feature/search_food/ui/food_item.dart';
 import 'package:calorietracker/shared/data/model/food.dart';
 import 'package:calorietracker/shared/data/model/meal.dart';
 import 'package:calorietracker/ui/widgets/general_error_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DiscoverResultsSection extends StatefulWidget {
   final Meal? meal;

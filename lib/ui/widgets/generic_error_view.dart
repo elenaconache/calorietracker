@@ -1,5 +1,5 @@
 import 'package:calorietracker/ui/app_strings.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class GenericErrorView extends StatelessWidget {
   final String? buttonText;

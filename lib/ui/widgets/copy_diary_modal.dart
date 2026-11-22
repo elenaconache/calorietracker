@@ -5,7 +5,7 @@ import 'package:calorietracker/shared/di/dependency_injection.dart';
 import 'package:calorietracker/shared/data/model/meal.dart';
 import 'package:calorietracker/shared/data/service/database/diary_logging_service.dart';
 import 'package:calorietracker/ui/app_strings.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:calorietracker/main.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

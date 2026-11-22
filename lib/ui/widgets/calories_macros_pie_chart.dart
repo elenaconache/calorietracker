@@ -1,6 +1,6 @@
 import 'package:calorietracker/ui/app_strings.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _pieChartEntryRadius = 8.0;
 const _pieChartSize = 130.0;

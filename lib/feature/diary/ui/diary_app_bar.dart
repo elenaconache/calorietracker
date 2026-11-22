@@ -2,7 +2,7 @@ import 'package:calorietracker/feature/diary/logic/diary_bloc.dart';
 import 'package:calorietracker/feature/diary/logic/diary_event.dart';
 import 'package:calorietracker/feature/diary/ui/user_avatar_action.dart';
 import 'package:calorietracker/ui/app_strings.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class DiaryAppBar extends StatelessWidget implements PreferredSizeWidget {

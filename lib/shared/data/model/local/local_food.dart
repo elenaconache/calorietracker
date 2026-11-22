@@ -1,3 +1,6 @@
+
+import 'dart:math';
+
 import 'package:calorietracker/shared/data/model/collection/add_local_food_request.dart';
 import 'package:calorietracker/shared/data/model/nutrition.dart';
 import 'package:objectbox/objectbox.dart';
@@ -68,7 +71,7 @@ class LocalFood {
   @Transient()
   AddLocalFoodRequest get addLocalFoodRequest => AddLocalFoodRequest(
     localId: id,
-    name: name,
+    name: name.substring(0,min(100, name.length)), // Max in collection API
     brand: brand,
     barcode: barcode,
     nutritionInfo: Nutrition(

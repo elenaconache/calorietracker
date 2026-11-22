@@ -16,7 +16,7 @@ import 'package:calorietracker/ui/app_strings.dart';
 import 'package:calorietracker/ui/widgets/app_divider.dart';
 import 'package:calorietracker/ui/widgets/text_field/app_text_field.dart';
 import 'package:calorietracker/ui/widgets/dropdown/app_dropdown_button.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AddFoodView extends StatelessWidget {

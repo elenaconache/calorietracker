@@ -2,7 +2,7 @@ import 'package:calorietracker/feature/profile/ui/user_goals/macros_pickers.dart
 import 'package:calorietracker/feature/profile/ui/user_goals/percentages_total.dart';
 import 'package:calorietracker/shared/data/model/macro.dart';
 import 'package:calorietracker/shared/data/model/macro_goals.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MacroPercentageGoals extends StatelessWidget {
   final MacroGoals macroGoals;

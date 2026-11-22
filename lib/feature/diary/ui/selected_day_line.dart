@@ -5,7 +5,7 @@ import 'package:calorietracker/shared/di/dependency_injection.dart';
 import 'package:calorietracker/main.dart';
 import 'package:calorietracker/shared/data/service/date_formatting_service.dart';
 import 'package:calorietracker/ui/widgets/copy_diary_modal.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SelectedDayLine extends StatelessWidget {

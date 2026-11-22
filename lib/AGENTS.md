@@ -120,6 +120,7 @@ At the end of a coding task, summarize:
 - Document public APIs with clear comments explaining intent and usage.
 - Use /// documentation comments before all public API surfaces.
 - Keep files small; aim for single feature or single responsibility per file.
+- One single class or enum or widget and its state per file.
 
 ## 11. CI/CD & Build
 - Use flutter analyze, dart format --set-exit-if-changed, flutter test in CI pipelines.
@@ -139,3 +140,6 @@ Dart Lint (dart analyze)
 Flutter analyzer (flutter analyze with --fatal-infos, --fatal-warnings)
 Coveralls or coverage reports for CI
 
+## 14. Additional Guidelines
+- Return Types: Do not use Future return type for methods that don't contain async keyword or await expressions. Use void or the appropriate synchronous return type instead.
+- Override Methods: Always verify that a method being marked with @override actually overrides a method from a superclass or implements an abstract method from an interface. Do not add @override to methods that don't override anything, as this can cause compilation errors.

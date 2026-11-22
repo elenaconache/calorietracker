@@ -9,7 +9,7 @@ import 'package:calorietracker/feature/diary/ui/swipe_to_delete_background.dart'
 import 'package:calorietracker/shared/data/model/diary_entry.dart';
 import 'package:calorietracker/shared/data/model/meal.dart';
 import 'package:calorietracker/shared/navigation/routes.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class DiaryEntriesSliverList extends StatelessWidget {

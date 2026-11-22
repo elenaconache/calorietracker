@@ -5,7 +5,7 @@ import 'package:calorietracker/feature/search_food/ui/powered_by_wrapper.dart';
 import 'package:calorietracker/shared/data/model/meal.dart';
 import 'package:calorietracker/shared/di/dependency_injection.dart';
 import 'package:calorietracker/ui/app_strings.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SearchResultsSection extends StatefulWidget {
   final Meal? meal;
