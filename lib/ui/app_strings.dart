@@ -98,7 +98,7 @@ class AppStrings {
   static String get vitaminCMgLabel => S.current.vitaminCMgLabel;
   static String get vitaminDIULabel => S.current.vitaminDIULabel;
   static String get insolubleFiberGramsLabel => S.current.insolubleFiberGramsLabel;
-  static String gramsValue(double grams) => S.current.gramsValue(grams);
+  static String gramsValue(String grams) => S.current.gramsValue(grams);
   static String get collectionLabel => S.current.collectionLabel;
   static String get gramsShortLabel => S.current.gramsShortLabel;
   static String get netCarbsLabel => S.current.netCarbsLabel;

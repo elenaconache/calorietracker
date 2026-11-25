@@ -1,6 +1,8 @@
 import 'package:calorietracker/feature/diary/ui/swipe_to_delete_background.dart';
 import 'package:calorietracker/shared/data/model/food.dart';
 import 'package:calorietracker/shared/data/model/local/local_ingredient.dart';
+import 'package:calorietracker/shared/data/service/numeric_formatting_service.dart';
+import 'package:calorietracker/shared/di/dependency_injection.dart';
 import 'package:calorietracker/ui/app_strings.dart';
 import 'package:calorietracker/ui/widgets/app_divider.dart';
 import 'package:material_ui/material_ui.dart';
@@ -51,7 +53,7 @@ class IngredientItem extends StatelessWidget {
                           style: Theme.of(context).textTheme.labelLarge,
                         ),
                         Text(
-                          AppStrings.gramsValue(ingredient.servingQuantity),
+                          AppStrings.gramsValue(getIt<NumericFormattingService>().formatServingQuantity(ingredient.servingQuantity)),
                           style: Theme.of(context).textTheme.labelMedium,
                           textAlign: TextAlign.left,
                         ),

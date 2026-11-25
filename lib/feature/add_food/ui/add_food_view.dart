@@ -4,6 +4,7 @@ import 'package:calorietracker/feature/diary/logic/diary_bloc.dart';
 import 'package:calorietracker/shared/data/helper/async_state.dart';
 import 'package:calorietracker/shared/data/model/local/local_ingredient.dart';
 import 'package:calorietracker/shared/data/model/nutrition.dart';
+import 'package:calorietracker/shared/data/service/numeric_formatting_service.dart';
 import 'package:calorietracker/shared/di/dependency_injection.dart';
 import 'package:calorietracker/feature/add_food/data/add_food_arguments.dart';
 import 'package:calorietracker/feature/add_food/logic/add_food_cubit.dart';
@@ -134,9 +135,7 @@ class AddFoodView extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: AppTextField(
-                    initialValue: args.servingSize != null
-                        ? args.servingSize.toString()
-                        : '',
+                    initialValue: getIt<NumericFormattingService>().formatServingQuantity(args.servingSize),
                     enabled: state.addFoodResult.status is! LoadingStatus,
                     labelText: AppStrings.servingsLabel,
                     suffixIcon: Icons.clear,

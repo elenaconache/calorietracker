@@ -65,7 +65,7 @@
   "@gramsValue": {
     "placeholders": {
       "grams": {
-        "type": "double"
+        "type": "String"
       }
     }
   },

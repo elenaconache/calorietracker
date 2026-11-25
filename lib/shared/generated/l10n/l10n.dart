@@ -622,7 +622,7 @@ class S {
   }
 
   /// `{grams}g`
-  String gramsValue(double grams) {
+  String gramsValue(String grams) {
     return Intl.message(
       '${grams}g',
       name: 'gramsValue',

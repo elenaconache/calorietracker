@@ -1,5 +1,6 @@
 import 'package:calorietracker/feature/diary/logic/diary_bloc.dart';
-import 'package:calorietracker/shared/extension/numeric_extensions.dart';
+import 'package:calorietracker/shared/data/service/numeric_formatting_service.dart';
+import 'package:calorietracker/shared/di/dependency_injection.dart';
 import 'package:calorietracker/feature/diary/ui/diary_row/diary_row_check_box.dart';
 import 'package:calorietracker/shared/data/model/diary_entry.dart';
 import 'package:calorietracker/shared/data/model/nutrition.dart';
@@ -44,9 +45,8 @@ class DiaryRow extends StatelessWidget {
                             ),
                           Text(
                             AppStrings.gramsValue(
-                              diaryEntry.servingQuantity.toDouble().toPrecision(
-                                2,
-                              ),
+                              getIt<NumericFormattingService>().formatServingQuantity(diaryEntry.servingQuantity)
+                              
                             ),
                             style: _getSecondaryTextStyle(context),
                           ),

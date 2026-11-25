@@ -14,20 +14,17 @@ class FoodRepository {
 
   Box<LocalFood> get _foodBox => _databaseService.store.box<LocalFood>();
 
+  Box<LocalDiaryEntry> get _diaryBox => _databaseService.store.box<LocalDiaryEntry>();
+
   List<LocalFood> readPendingFoods() {
-    final queryBuilder = _foodBox.query(
-      LocalFood_.pushed.equals(false) & LocalFood_.errorPushing.equals(false),
-    );
+    final queryBuilder = _foodBox.query(LocalFood_.pushed.equals(false) & LocalFood_.errorPushing.equals(false));
     return queryBuilder.build().find();
   }
 
   LocalFood? findFood({required String name, String? brand}) {
     Condition<LocalFood> condition = LocalFood_.name.equals(name);
     if (brand != null) {
-      condition =
-          condition &
-          LocalFood_.brand.notNull() &
-          LocalFood_.brand.equals(brand);
+      condition = condition & LocalFood_.brand.notNull() & LocalFood_.brand.equals(brand);
     }
     return _foodBox.query(condition).build().findFirst();
   }
@@ -55,10 +52,8 @@ class FoodRepository {
   Map<LocalFood, LocalDiaryEntry?> searchCreatedFoods(String searchQuery) {
     final createdFoodsResults = _foodBox
         .query(
-          LocalFood_.errorPushing.equals(false) &
-                  LocalFood_.name.contains(searchQuery, caseSensitive: false) |
-              LocalFood_.brand.notNull() &
-                  LocalFood_.brand.contains(searchQuery, caseSensitive: false),
+          LocalFood_.errorPushing.equals(false) & LocalFood_.name.contains(searchQuery, caseSensitive: false) |
+              LocalFood_.brand.notNull() & LocalFood_.brand.contains(searchQuery, caseSensitive: false),
         )
         .order(LocalFood_.createdAtDate, flags: Order.descending)
         .build()
@@ -67,7 +62,21 @@ class FoodRepository {
 
     for (final entry in createdFoodsResults) {
       if (resultsMap.keys.none((key) => key.id == entry.id)) {
-        resultsMap[entry] = null;
+        // For each food, find the most recent diary entries that use it
+        final diaryQuery = _diaryBox
+            .query(LocalDiaryEntry_.localFood.equals(entry.id))
+            .order(LocalDiaryEntry_.entryDate, flags: Order.descending)
+            .build();
+
+        final recentEntries = diaryQuery.find();
+        diaryQuery.close();
+
+        LocalDiaryEntry? mostRecentEntry;
+        if (recentEntries.isNotEmpty) {
+          mostRecentEntry = recentEntries.first;
+        }
+
+        resultsMap[entry] = mostRecentEntry;
       }
     }
 
