@@ -10,7 +10,7 @@ const userApiBaseUrlKey = 'USER_API_BASE_URL';
 class AppEnvironment {
   @factoryMethod
   static Future<AppEnvironment> create() async {
-    await dotenv.load(fileName: 'assets/.env');
+    await dotenv.load(fileName: 'config.env');
     return AppEnvironment();
   }
 

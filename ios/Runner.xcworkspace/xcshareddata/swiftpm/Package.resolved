@@ -1,0 +1,13 @@
+{
+  "pins" : [
+    {
+      "identity" : "objectbox-swift-spm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/objectbox/objectbox-swift-spm.git",
+      "state" : {
+        "revision" : "d2ef3d68c85dfb62e407c5a06f18395e93ac109f"
+      }
+    }
+  ],
+  "version" : 2
+}

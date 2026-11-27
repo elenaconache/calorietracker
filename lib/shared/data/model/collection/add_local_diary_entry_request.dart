@@ -9,19 +9,28 @@ class AddLocalDiaryEntryRequest {
   final String entryDate;
   final String userId;
   final int foodUnitId;
-  final double servingQuantity;
+  late final double servingQuantity;
   final Meal meal;
   final int foodId;
 
-  const AddLocalDiaryEntryRequest({
-    required this.localId,
-    required this.entryDate,
+   AddLocalDiaryEntryRequest({
+     required this.localId,
+     required this.entryDate,
     required this.userId,
     required this.foodUnitId,
-    required this.servingQuantity,
-    required this.meal,
     required this.foodId,
-  });
+    required double servingQuantity,
+    required this.meal,
+  }) {
+    this.servingQuantity = formatServingQuantity(servingQuantity);
+  }
+
+  // Helper method to format serving quantity according to API constraints
+  double formatServingQuantity(double quantity) {
+    // Ensure at most 2 digits after decimal
+    String formatted = quantity.toStringAsFixed(2);
+    return double.parse(formatted);
+  }
 
   factory AddLocalDiaryEntryRequest.fromJson(Map<String, dynamic> json) =>
       _$AddLocalDiaryEntryRequestFromJson(json);

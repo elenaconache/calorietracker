@@ -44,13 +44,13 @@ dependencies:
   collection: ^1.18.0
   flutter_secure_storage: ^11.1.1
   smooth_page_indicator: ^1.2.0
-  objectbox: ^5.3.1
-  objectbox_sync_flutter_libs: ^5.3.1
+  objectbox: ^6.0.0-rc.1
+  objectbox_sync_flutter_libs: ^6.0.0-rc.1
   intl_utils: ^2.8.8
-  flutter_dotenv: ^5.2.1
+  flutter_dotenv: 5.2.1
   injectable: ^2.5.0
   freezed_annotation: ^3.1.0
-  flutter_bloc: ^9.1.0
+  flutter_bloc: ^9.1.0 
   rxdart: ^0.28.0
   material_ui: any
   cupertino_ui: any
@@ -63,7 +63,7 @@ dev_dependencies:
   json_serializable: ^6.14.0
   build_runner: ^2.15.1
   retrofit_generator: ^10.2.3
-  objectbox_generator: ^5.3.1
+  objectbox_generator: ^6.0.0-rc.1
   injectable_generator: ^2.5.0
   freezed: ^3.2.5
 
@@ -71,7 +71,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/icons/
-    - assets/.env
+    - config.env
   generate: true
 
 flutter_intl:
