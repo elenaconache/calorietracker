@@ -13,9 +13,9 @@ AddLocalDiaryEntryRequest _$AddLocalDiaryEntryRequestFromJson(
   entryDate: json['entryDate'] as String,
   userId: json['userId'] as String,
   foodUnitId: (json['foodUnitId'] as num).toInt(),
+  foodId: (json['foodId'] as num).toInt(),
   servingQuantity: (json['servingQuantity'] as num).toDouble(),
   meal: $enumDecode(_$MealEnumMap, json['meal']),
-  foodId: (json['foodId'] as num).toInt(),
 );
 
 Map<String, dynamic> _$AddLocalDiaryEntryRequestToJson(

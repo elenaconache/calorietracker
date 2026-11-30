@@ -8,7 +8,6 @@ import 'package:calorietracker/shared/di/dependency_injection.dart';
 import 'package:calorietracker/feature/home/ui/home_view.dart';
 import 'package:calorietracker/feature/auth/ui/login_view.dart';
 import 'package:calorietracker/shared/generated/l10n/l10n.dart';
-import 'package:calorietracker/shared/data/service/data_sync_service.dart';
 import 'package:calorietracker/ui/colors.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,7 +21,6 @@ final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await configureDependencies();
-  getIt<DataSyncService>().initializeForegroundSync();
 
   runApp(const MyApp());
 }
@@ -39,7 +37,11 @@ class MyApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) => getIt<AuthBloc>()..add(AuthEvent.authSubscriptionRequested())),
-        BlocProvider(create: (_) => getIt<DiaryBloc>()..add(DiaryEvent.requestAuthSubscription())),
+        BlocProvider(
+          create: (_) => getIt<DiaryBloc>()
+            ..add(DiaryEvent.requestAuthSubscription())
+            ..add(DiaryEvent.requestAppDateSubscription()),
+        ),
       ],
       child: MaterialApp(
         navigatorKey: rootNavigatorKey,

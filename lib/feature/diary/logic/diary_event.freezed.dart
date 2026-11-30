@@ -55,7 +55,7 @@ extension DiaryEventPatterns on DiaryEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ToggleMacroPercentageEvent value)?  toggleMacroPercentage,TResult Function( RequestAuthSubscriptionEvent value)?  requestAuthSubscription,TResult Function( SelectDayEvent value)?  selectDay,TResult Function( RefreshDiaryEvent value)?  refreshDiary,TResult Function( EnterEditModeEvent value)?  enterEditMode,TResult Function( ExitEditModeEvent value)?  exitEditMode,TResult Function( RemoveEntryEvent value)?  removeSingleDiaryEntry,TResult Function( RemoveCheckedEntriesEvent value)?  removeCheckedDiaryEntries,TResult Function( DayCheckChanged value)?  dayCheckChanged,TResult Function( MealCheckChanged value)?  mealCheckChanged,TResult Function( EntryCheckChanged value)?  diaryEntryCheckChanged,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ToggleMacroPercentageEvent value)?  toggleMacroPercentage,TResult Function( RequestAuthSubscriptionEvent value)?  requestAuthSubscription,TResult Function( SelectDayEvent value)?  selectDay,TResult Function( RefreshDiaryEvent value)?  refreshDiary,TResult Function( EnterEditModeEvent value)?  enterEditMode,TResult Function( ExitEditModeEvent value)?  exitEditMode,TResult Function( RemoveEntryEvent value)?  removeSingleDiaryEntry,TResult Function( RemoveCheckedEntriesEvent value)?  removeCheckedDiaryEntries,TResult Function( DayCheckChanged value)?  dayCheckChanged,TResult Function( MealCheckChanged value)?  mealCheckChanged,TResult Function( EntryCheckChanged value)?  diaryEntryCheckChanged,TResult Function( DayChanged value)?  dayChanged,TResult Function( RequestAppDateSubscription value)?  requestAppDateSubscription,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case ToggleMacroPercentageEvent() when toggleMacroPercentage != null:
@@ -69,7 +69,9 @@ return removeSingleDiaryEntry(_that);case RemoveCheckedEntriesEvent() when remov
 return removeCheckedDiaryEntries(_that);case DayCheckChanged() when dayCheckChanged != null:
 return dayCheckChanged(_that);case MealCheckChanged() when mealCheckChanged != null:
 return mealCheckChanged(_that);case EntryCheckChanged() when diaryEntryCheckChanged != null:
-return diaryEntryCheckChanged(_that);case _:
+return diaryEntryCheckChanged(_that);case DayChanged() when dayChanged != null:
+return dayChanged(_that);case RequestAppDateSubscription() when requestAppDateSubscription != null:
+return requestAppDateSubscription(_that);case _:
   return orElse();
 
 }
@@ -87,7 +89,7 @@ return diaryEntryCheckChanged(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ToggleMacroPercentageEvent value)  toggleMacroPercentage,required TResult Function( RequestAuthSubscriptionEvent value)  requestAuthSubscription,required TResult Function( SelectDayEvent value)  selectDay,required TResult Function( RefreshDiaryEvent value)  refreshDiary,required TResult Function( EnterEditModeEvent value)  enterEditMode,required TResult Function( ExitEditModeEvent value)  exitEditMode,required TResult Function( RemoveEntryEvent value)  removeSingleDiaryEntry,required TResult Function( RemoveCheckedEntriesEvent value)  removeCheckedDiaryEntries,required TResult Function( DayCheckChanged value)  dayCheckChanged,required TResult Function( MealCheckChanged value)  mealCheckChanged,required TResult Function( EntryCheckChanged value)  diaryEntryCheckChanged,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ToggleMacroPercentageEvent value)  toggleMacroPercentage,required TResult Function( RequestAuthSubscriptionEvent value)  requestAuthSubscription,required TResult Function( SelectDayEvent value)  selectDay,required TResult Function( RefreshDiaryEvent value)  refreshDiary,required TResult Function( EnterEditModeEvent value)  enterEditMode,required TResult Function( ExitEditModeEvent value)  exitEditMode,required TResult Function( RemoveEntryEvent value)  removeSingleDiaryEntry,required TResult Function( RemoveCheckedEntriesEvent value)  removeCheckedDiaryEntries,required TResult Function( DayCheckChanged value)  dayCheckChanged,required TResult Function( MealCheckChanged value)  mealCheckChanged,required TResult Function( EntryCheckChanged value)  diaryEntryCheckChanged,required TResult Function( DayChanged value)  dayChanged,required TResult Function( RequestAppDateSubscription value)  requestAppDateSubscription,}){
 final _that = this;
 switch (_that) {
 case ToggleMacroPercentageEvent():
@@ -101,7 +103,9 @@ return removeSingleDiaryEntry(_that);case RemoveCheckedEntriesEvent():
 return removeCheckedDiaryEntries(_that);case DayCheckChanged():
 return dayCheckChanged(_that);case MealCheckChanged():
 return mealCheckChanged(_that);case EntryCheckChanged():
-return diaryEntryCheckChanged(_that);case _:
+return diaryEntryCheckChanged(_that);case DayChanged():
+return dayChanged(_that);case RequestAppDateSubscription():
+return requestAppDateSubscription(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -118,7 +122,7 @@ return diaryEntryCheckChanged(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ToggleMacroPercentageEvent value)?  toggleMacroPercentage,TResult? Function( RequestAuthSubscriptionEvent value)?  requestAuthSubscription,TResult? Function( SelectDayEvent value)?  selectDay,TResult? Function( RefreshDiaryEvent value)?  refreshDiary,TResult? Function( EnterEditModeEvent value)?  enterEditMode,TResult? Function( ExitEditModeEvent value)?  exitEditMode,TResult? Function( RemoveEntryEvent value)?  removeSingleDiaryEntry,TResult? Function( RemoveCheckedEntriesEvent value)?  removeCheckedDiaryEntries,TResult? Function( DayCheckChanged value)?  dayCheckChanged,TResult? Function( MealCheckChanged value)?  mealCheckChanged,TResult? Function( EntryCheckChanged value)?  diaryEntryCheckChanged,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ToggleMacroPercentageEvent value)?  toggleMacroPercentage,TResult? Function( RequestAuthSubscriptionEvent value)?  requestAuthSubscription,TResult? Function( SelectDayEvent value)?  selectDay,TResult? Function( RefreshDiaryEvent value)?  refreshDiary,TResult? Function( EnterEditModeEvent value)?  enterEditMode,TResult? Function( ExitEditModeEvent value)?  exitEditMode,TResult? Function( RemoveEntryEvent value)?  removeSingleDiaryEntry,TResult? Function( RemoveCheckedEntriesEvent value)?  removeCheckedDiaryEntries,TResult? Function( DayCheckChanged value)?  dayCheckChanged,TResult? Function( MealCheckChanged value)?  mealCheckChanged,TResult? Function( EntryCheckChanged value)?  diaryEntryCheckChanged,TResult? Function( DayChanged value)?  dayChanged,TResult? Function( RequestAppDateSubscription value)?  requestAppDateSubscription,}){
 final _that = this;
 switch (_that) {
 case ToggleMacroPercentageEvent() when toggleMacroPercentage != null:
@@ -132,7 +136,9 @@ return removeSingleDiaryEntry(_that);case RemoveCheckedEntriesEvent() when remov
 return removeCheckedDiaryEntries(_that);case DayCheckChanged() when dayCheckChanged != null:
 return dayCheckChanged(_that);case MealCheckChanged() when mealCheckChanged != null:
 return mealCheckChanged(_that);case EntryCheckChanged() when diaryEntryCheckChanged != null:
-return diaryEntryCheckChanged(_that);case _:
+return diaryEntryCheckChanged(_that);case DayChanged() when dayChanged != null:
+return dayChanged(_that);case RequestAppDateSubscription() when requestAppDateSubscription != null:
+return requestAppDateSubscription(_that);case _:
   return null;
 
 }
@@ -149,7 +155,7 @@ return diaryEntryCheckChanged(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  toggleMacroPercentage,TResult Function()?  requestAuthSubscription,TResult Function( DateTime date)?  selectDay,TResult Function()?  refreshDiary,TResult Function()?  enterEditMode,TResult Function()?  exitEditMode,TResult Function( int localId)?  removeSingleDiaryEntry,TResult Function()?  removeCheckedDiaryEntries,TResult Function( bool? checked)?  dayCheckChanged,TResult Function( bool? checked,  Meal meal)?  mealCheckChanged,TResult Function( bool checked,  DiaryEntry entry)?  diaryEntryCheckChanged,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  toggleMacroPercentage,TResult Function()?  requestAuthSubscription,TResult Function( DateTime date)?  selectDay,TResult Function()?  refreshDiary,TResult Function()?  enterEditMode,TResult Function()?  exitEditMode,TResult Function( int localId)?  removeSingleDiaryEntry,TResult Function()?  removeCheckedDiaryEntries,TResult Function( bool? checked)?  dayCheckChanged,TResult Function( bool? checked,  Meal meal)?  mealCheckChanged,TResult Function( bool checked,  DiaryEntry entry)?  diaryEntryCheckChanged,TResult Function()?  dayChanged,TResult Function()?  requestAppDateSubscription,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case ToggleMacroPercentageEvent() when toggleMacroPercentage != null:
 return toggleMacroPercentage();case RequestAuthSubscriptionEvent() when requestAuthSubscription != null:
@@ -162,7 +168,9 @@ return removeSingleDiaryEntry(_that.localId);case RemoveCheckedEntriesEvent() wh
 return removeCheckedDiaryEntries();case DayCheckChanged() when dayCheckChanged != null:
 return dayCheckChanged(_that.checked);case MealCheckChanged() when mealCheckChanged != null:
 return mealCheckChanged(_that.checked,_that.meal);case EntryCheckChanged() when diaryEntryCheckChanged != null:
-return diaryEntryCheckChanged(_that.checked,_that.entry);case _:
+return diaryEntryCheckChanged(_that.checked,_that.entry);case DayChanged() when dayChanged != null:
+return dayChanged();case RequestAppDateSubscription() when requestAppDateSubscription != null:
+return requestAppDateSubscription();case _:
   return orElse();
 
 }
@@ -180,7 +188,7 @@ return diaryEntryCheckChanged(_that.checked,_that.entry);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  toggleMacroPercentage,required TResult Function()  requestAuthSubscription,required TResult Function( DateTime date)  selectDay,required TResult Function()  refreshDiary,required TResult Function()  enterEditMode,required TResult Function()  exitEditMode,required TResult Function( int localId)  removeSingleDiaryEntry,required TResult Function()  removeCheckedDiaryEntries,required TResult Function( bool? checked)  dayCheckChanged,required TResult Function( bool? checked,  Meal meal)  mealCheckChanged,required TResult Function( bool checked,  DiaryEntry entry)  diaryEntryCheckChanged,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  toggleMacroPercentage,required TResult Function()  requestAuthSubscription,required TResult Function( DateTime date)  selectDay,required TResult Function()  refreshDiary,required TResult Function()  enterEditMode,required TResult Function()  exitEditMode,required TResult Function( int localId)  removeSingleDiaryEntry,required TResult Function()  removeCheckedDiaryEntries,required TResult Function( bool? checked)  dayCheckChanged,required TResult Function( bool? checked,  Meal meal)  mealCheckChanged,required TResult Function( bool checked,  DiaryEntry entry)  diaryEntryCheckChanged,required TResult Function()  dayChanged,required TResult Function()  requestAppDateSubscription,}) {final _that = this;
 switch (_that) {
 case ToggleMacroPercentageEvent():
 return toggleMacroPercentage();case RequestAuthSubscriptionEvent():
@@ -193,7 +201,9 @@ return removeSingleDiaryEntry(_that.localId);case RemoveCheckedEntriesEvent():
 return removeCheckedDiaryEntries();case DayCheckChanged():
 return dayCheckChanged(_that.checked);case MealCheckChanged():
 return mealCheckChanged(_that.checked,_that.meal);case EntryCheckChanged():
-return diaryEntryCheckChanged(_that.checked,_that.entry);case _:
+return diaryEntryCheckChanged(_that.checked,_that.entry);case DayChanged():
+return dayChanged();case RequestAppDateSubscription():
+return requestAppDateSubscription();case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -210,7 +220,7 @@ return diaryEntryCheckChanged(_that.checked,_that.entry);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  toggleMacroPercentage,TResult? Function()?  requestAuthSubscription,TResult? Function( DateTime date)?  selectDay,TResult? Function()?  refreshDiary,TResult? Function()?  enterEditMode,TResult? Function()?  exitEditMode,TResult? Function( int localId)?  removeSingleDiaryEntry,TResult? Function()?  removeCheckedDiaryEntries,TResult? Function( bool? checked)?  dayCheckChanged,TResult? Function( bool? checked,  Meal meal)?  mealCheckChanged,TResult? Function( bool checked,  DiaryEntry entry)?  diaryEntryCheckChanged,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  toggleMacroPercentage,TResult? Function()?  requestAuthSubscription,TResult? Function( DateTime date)?  selectDay,TResult? Function()?  refreshDiary,TResult? Function()?  enterEditMode,TResult? Function()?  exitEditMode,TResult? Function( int localId)?  removeSingleDiaryEntry,TResult? Function()?  removeCheckedDiaryEntries,TResult? Function( bool? checked)?  dayCheckChanged,TResult? Function( bool? checked,  Meal meal)?  mealCheckChanged,TResult? Function( bool checked,  DiaryEntry entry)?  diaryEntryCheckChanged,TResult? Function()?  dayChanged,TResult? Function()?  requestAppDateSubscription,}) {final _that = this;
 switch (_that) {
 case ToggleMacroPercentageEvent() when toggleMacroPercentage != null:
 return toggleMacroPercentage();case RequestAuthSubscriptionEvent() when requestAuthSubscription != null:
@@ -223,7 +233,9 @@ return removeSingleDiaryEntry(_that.localId);case RemoveCheckedEntriesEvent() wh
 return removeCheckedDiaryEntries();case DayCheckChanged() when dayCheckChanged != null:
 return dayCheckChanged(_that.checked);case MealCheckChanged() when mealCheckChanged != null:
 return mealCheckChanged(_that.checked,_that.meal);case EntryCheckChanged() when diaryEntryCheckChanged != null:
-return diaryEntryCheckChanged(_that.checked,_that.entry);case _:
+return diaryEntryCheckChanged(_that.checked,_that.entry);case DayChanged() when dayChanged != null:
+return dayChanged();case RequestAppDateSubscription() when requestAppDateSubscription != null:
+return requestAppDateSubscription();case _:
   return null;
 
 }
@@ -756,5 +768,69 @@ as DiaryEntry,
 
 
 }
+
+/// @nodoc
+
+
+class DayChanged implements DiaryEvent {
+  const DayChanged();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DayChanged);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'DiaryEvent.dayChanged()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class RequestAppDateSubscription implements DiaryEvent {
+  const RequestAppDateSubscription();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RequestAppDateSubscription);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'DiaryEvent.requestAppDateSubscription()';
+}
+
+
+}
+
+
+
 
 // dart format on

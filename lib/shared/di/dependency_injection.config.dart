@@ -39,6 +39,7 @@ import '../data/providers/dio_provider.dart' as _i159;
 import '../data/service/api/collection_api_service.dart' as _i13;
 import '../data/service/api/usda_api_service.dart' as _i818;
 import '../data/service/api/user_api_service.dart' as _i376;
+import '../data/service/app_lifecycle_observer.dart' as _i800;
 import '../data/service/data_sync_service.dart' as _i999;
 import '../data/service/database/database_service.dart' as _i587;
 import '../data/service/database/diary_entry_repository.dart' as _i174;
@@ -46,6 +47,7 @@ import '../data/service/database/diary_logging_service.dart' as _i493;
 import '../data/service/database/food_repository.dart' as _i552;
 import '../data/service/database/ingredient_repository.dart' as _i26;
 import '../data/service/database/recipe_repository.dart' as _i885;
+import '../data/service/date_change_service.dart' as _i667;
 import '../data/service/date_formatting_service.dart' as _i443;
 import '../data/service/logging_service.dart' as _i861;
 import '../data/service/numeric_formatting_service.dart' as _i633;
@@ -92,6 +94,7 @@ extension GetItInjectableX on _i174.GetIt {
       final i = _i587.DatabaseService();
       return i.init().then((_) => i);
     }, preResolve: true);
+    gh.lazySingleton<_i667.DateChangeService>(() => _i667.DateChangeService());
     gh.lazySingleton<_i558.FlutterSecureStorage>(
       () => registerModule.flutterSecureStorage,
     );
@@ -207,6 +210,7 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i174.DiaryEntryRepository>(),
         gh<_i493.DiaryLoggingService>(),
         gh<_i861.LoggingService>(),
+        gh<_i667.DateChangeService>(),
       ),
     );
     gh.factory<_i980.AddFoodCubit>(
@@ -216,6 +220,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i493.DiaryLoggingService>(),
         gh<_i552.FoodRepository>(),
         gh<_i26.IngredientRepository>(),
+      ),
+    );
+    gh.factory<_i800.AppLifecycleObserver>(
+      () => _i800.AppLifecycleObserver(
+        dataSyncService: gh<_i999.DataSyncService>(),
+        dateChangeService: gh<_i667.DateChangeService>(),
       ),
     );
     await gh.lazySingletonAsync<_i376.UserApiService>(
